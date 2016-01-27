@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  product_id: 1
+  size_id: 1
+  color_id: 1
+  quantity_received: 1
+  quantity_total: 1
+  quantity_inward: 1
+  quantity_outward: 1
+  quantity_return: 1
+  quantity_exchange: 1
+
+two:
+  product_id: 1
+  size_id: 1
+  color_id: 1
+  quantity_received: 1
+  quantity_total: 1
+  quantity_inward: 1
+  quantity_outward: 1
+  quantity_return: 1
+  quantity_exchange: 1

@@ -1,0 +1,53 @@
+<%= form_for(@stock) do |f| %>
+  <% if @stock.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@stock.errors.count, "error") %> prohibited this stock from being saved:</h2>
+
+      <ul>
+      <% @stock.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :product_id %><br>
+    <%= f.number_field :product_id %>
+  </div>
+  <div class="field">
+    <%= f.label :size_id %><br>
+    <%= f.number_field :size_id %>
+  </div>
+  <div class="field">
+    <%= f.label :color_id %><br>
+    <%= f.number_field :color_id %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_received %><br>
+    <%= f.number_field :quantity_received %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_total %><br>
+    <%= f.number_field :quantity_total %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_inward %><br>
+    <%= f.number_field :quantity_inward %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_outward %><br>
+    <%= f.number_field :quantity_outward %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_return %><br>
+    <%= f.number_field :quantity_return %>
+  </div>
+  <div class="field">
+    <%= f.label :quantity_exchange %><br>
+    <%= f.number_field :quantity_exchange %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

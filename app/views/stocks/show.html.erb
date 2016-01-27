@@ -1,0 +1,49 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Product:</strong>
+  <%= @stock.product_id %>
+</p>
+
+<p>
+  <strong>Size:</strong>
+  <%= @stock.size_id %>
+</p>
+
+<p>
+  <strong>Color:</strong>
+  <%= @stock.color_id %>
+</p>
+
+<p>
+  <strong>Quantity received:</strong>
+  <%= @stock.quantity_received %>
+</p>
+
+<p>
+  <strong>Quantity total:</strong>
+  <%= @stock.quantity_total %>
+</p>
+
+<p>
+  <strong>Quantity inward:</strong>
+  <%= @stock.quantity_inward %>
+</p>
+
+<p>
+  <strong>Quantity outward:</strong>
+  <%= @stock.quantity_outward %>
+</p>
+
+<p>
+  <strong>Quantity return:</strong>
+  <%= @stock.quantity_return %>
+</p>
+
+<p>
+  <strong>Quantity exchange:</strong>
+  <%= @stock.quantity_exchange %>
+</p>
+
+<%= link_to 'Edit', edit_stock_path(@stock) %> |
+<%= link_to 'Back', stocks_path %>

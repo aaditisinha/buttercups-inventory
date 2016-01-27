@@ -1,0 +1,44 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Barcode:</strong>
+  <%= @stock_item.barcode %>
+</p>
+
+<p>
+  <strong>Old serial:</strong>
+  <%= @stock_item.old_serial %>
+</p>
+
+<p>
+  <strong>Stock:</strong>
+  <%= @stock_item.stock_id %>
+</p>
+
+<p>
+  <strong>Inward:</strong>
+  <%= @stock_item.inward %>
+</p>
+
+<p>
+  <strong>Outward:</strong>
+  <%= @stock_item.outward %>
+</p>
+
+<p>
+  <strong>Order:</strong>
+  <%= @stock_item.order_id %>
+</p>
+
+<p>
+  <strong>Return:</strong>
+  <%= @stock_item.return_id %>
+</p>
+
+<p>
+  <strong>Exchange:</strong>
+  <%= @stock_item.exchange_id %>
+</p>
+
+<%= link_to 'Edit', edit_stock_item_path(@stock_item) %> |
+<%= link_to 'Back', stock_items_path %>

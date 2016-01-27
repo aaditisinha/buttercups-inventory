@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  style_code: MyString
+  name: MyString
+  product_type: MyString
+
+two:
+  style_code: MyString
+  name: MyString
+  product_type: MyString

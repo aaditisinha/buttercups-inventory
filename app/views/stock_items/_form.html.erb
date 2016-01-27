@@ -1,0 +1,49 @@
+<%= form_for(@stock_item) do |f| %>
+  <% if @stock_item.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@stock_item.errors.count, "error") %> prohibited this stock_item from being saved:</h2>
+
+      <ul>
+      <% @stock_item.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :barcode %><br>
+    <%= f.text_field :barcode %>
+  </div>
+  <div class="field">
+    <%= f.label :old_serial %><br>
+    <%= f.number_field :old_serial %>
+  </div>
+  <div class="field">
+    <%= f.label :stock_id %><br>
+    <%= f.number_field :stock_id %>
+  </div>
+  <div class="field">
+    <%= f.label :inward %><br>
+    <%= f.check_box :inward %>
+  </div>
+  <div class="field">
+    <%= f.label :outward %><br>
+    <%= f.check_box :outward %>
+  </div>
+  <div class="field">
+    <%= f.label :order_id %><br>
+    <%= f.number_field :order_id %>
+  </div>
+  <div class="field">
+    <%= f.label :return_id %><br>
+    <%= f.number_field :return_id %>
+  </div>
+  <div class="field">
+    <%= f.label :exchange_id %><br>
+    <%= f.number_field :exchange_id %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>
