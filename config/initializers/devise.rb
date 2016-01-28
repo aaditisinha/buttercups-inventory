@@ -11,6 +11,7 @@ Devise.setup do |config|
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
   config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
+  config.secret_key = ‘5d4b588e6ba8b0622844e93040af2849d1992b7af23829435ebb7ec4baea1ae6aa1b1e84156831179857efd6b6edceff281dda5a3f07132f3042bfa18103b635'
 
   # Configure the class responsible to send e-mails.
   # config.mailer = 'Devise::Mailer'
