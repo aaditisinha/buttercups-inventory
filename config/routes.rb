@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   resources :product_types
 
-  root 'dashboards#index'
+  root :to =>"dashboards#index"
   resources :dashboards
 
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
