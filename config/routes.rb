@@ -1,7 +1,8 @@
 Rails.application.routes.draw do
   resources :product_types
 
-  root :to =>"dashboards#index"
+ 
+
   resources :dashboards
 
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
@@ -19,7 +20,8 @@ Rails.application.routes.draw do
 
   devise_for :users
 
-  match 'management-panel',to: 'dashboards#index',via: :all
+root :to => "dashboards#index"
+  get 'management-panel' =>  'dashboards#index',via: :all
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 

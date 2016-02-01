@@ -1,4 +1,6 @@
-<%= form_for(@stock) do |f| %>
+<div class="row zero_padding_and_margin">
+ <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
+  <%= form_for(@stock) do |f| %>
   <% if @stock.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@stock.errors.count, "error") %> prohibited this stock from being saved:</h2>
@@ -10,18 +12,42 @@
       </ul>
     </div>
   <% end %>
+  <div class="field">
+    <%= f.label :product_id %><br>
+    
+
+
+
+   
+
+    <%= f.select :type_old, options_for_select([['OLD', "OLD"], ['NEW', "NEW"]]) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select TYPE"%>
+
+  </div>
 
   <div class="field">
     <%= f.label :product_id %><br>
-    <%= f.number_field :product_id %>
+    
+
+
+
+     <% product_array = Product.all.map { |type| [type.name, type.id] } %>
+
+    <%= f.select :product_id, options_for_select(product_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product"%>
+
   </div>
   <div class="field">
     <%= f.label :size_id %><br>
-    <%= f.number_field :size_id %>
+
+     <% size_array = Size.all.map { |type| [type.buttercups_size, type.id] } %>
+
+    <%= f.select :size_id, options_for_select(size_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select size"%>
   </div>
   <div class="field">
     <%= f.label :color_id %><br>
-    <%= f.number_field :color_id %>
+
+     <% color_array = Color.all.map { |type| [type.color_name, type.id] } %>
+
+    <%= f.select :color_id, options_for_select(color_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select color"%>
   </div>
   <div class="field">
     <%= f.label :quantity_received %><br>
@@ -47,7 +73,12 @@
     <%= f.label :quantity_exchange %><br>
     <%= f.number_field :quantity_exchange %>
   </div>
+   <div class="field">
+    <%= f.label :quantity_sold %><br>
+    <%= f.number_field :quantity_sold %>
+  </div>
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit  "UPDATE",:class=>"btn btn-success"%>
   </div>
 <% end %>
+</div>

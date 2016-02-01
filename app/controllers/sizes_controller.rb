@@ -42,6 +42,6 @@ class SizesController < ApplicationController
     end
 
     def size_params
-      params.require(:size).permit(:product_type_id, :butttercups_size)
+      params.require(:size).permit(:product_type_id, :buttercups_size)
     end
 end

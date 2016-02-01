@@ -1,4 +1,6 @@
-<%= form_for(@size) do |f| %>
+<div class="row zero_padding_and_margin">
+ <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
+  <%= form_for(@size) do |f| %>
   <% if @size.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@size.errors.count, "error") %> prohibited this size from being saved:</h2>
@@ -12,14 +14,22 @@
   <% end %>
 
   <div class="field">
-    <%= f.label :product_type %><br>
-    <%= f.text_field :product_type %>
+    <%= f.label :product_type_id %><br>
+   
+
+
+     <% producttype_array = ProductType.all.map { |type| [type.name, type.id] } %>
+
+    <%= f.select :product_type_id, options_for_select(producttype_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product"%>
+
   </div>
   <div class="field">
     <%= f.label :size %><br>
-    <%= f.number_field :size %>
+    <%= f.text_field :buttercups_size%>
   </div>
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit  "UPDATE",:class=>"btn btn-success"%>
   </div>
 <% end %>
+</div>
+</div>

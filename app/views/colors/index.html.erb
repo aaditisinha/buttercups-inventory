@@ -1,6 +1,9 @@
-<h1>Listing colors</h1>
+<div class="row zero_padding_and_margin">
+ <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
+  <%= link_to 'New Color', new_color_path ,:class=>"btn btn-danger pull-right"%>
+  <h1>Listing colors</h1>
 
-<table>
+<table class="table table-bordered zero_padding_and_margin">
   <thead>
     <tr>
       <th>Color name</th>
@@ -16,7 +19,7 @@
         <td><%= color.color_code %></td>
         <td><%= link_to 'Show', color %></td>
         <td><%= link_to 'Edit', edit_color_path(color) %></td>
-        <td><%= link_to 'Destroy', color, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+    <!--     <td><%= link_to 'Destroy', color, method: :delete, data: { confirm: 'Are you sure?' } %></td> -->
       </tr>
     <% end %>
   </tbody>
@@ -24,4 +27,6 @@
 
 <br>
 
-<%= link_to 'New Color', new_color_path %>
+
+</div>
+</div>

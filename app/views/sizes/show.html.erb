@@ -2,12 +2,13 @@
 
 <p>
   <strong>Product type:</strong>
-  <%= @size.product_type %>
+
+  <%= ProductType.where("id=?", @size.product_type_id).first.name %>
 </p>
 
 <p>
   <strong>Size:</strong>
-  <%= @size.size %>
+  <%= @size.buttercups_size %>
 </p>
 
 <%= link_to 'Edit', edit_size_path(@size) %> |

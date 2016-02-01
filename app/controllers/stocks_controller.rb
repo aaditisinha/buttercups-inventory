@@ -22,7 +22,63 @@ class StocksController < ApplicationController
 
   def create
     @stock = Stock.new(stock_params)
+   
+
     @stock.save
+    if params[:stock][:type_old]=="OLD"
+      new_quatity=params[:stock][:quantity_total].to_i
+
+        product=Product.where("id=?", @stock.product_id).first
+        style=Style.where("id=?",product.style_id).first
+        color=Color.where("id=?", @stock.color_id).first
+        size=Size.where("id=?", @stock.size_id).first
+        style_part=style.style_code
+          color_part= color.color_code
+          size_part=size.buttercups_size
+      new_quatity.times do
+           byebug
+        s=StockItem.new
+        s.stock_id=@stock.id
+       s.barcode_old="#{style_part}#{color_part}#{size_part}"
+        s.sold=false
+        s.save
+        
+      end
+
+      already_sold= params[:stock][:quantity_sold].to_i
+      product=Product.where("id=?", @stock.product_id).first
+        style=Style.where("id=?",product.style_id).first
+        color=Color.where("id=?", @stock.color_id).first
+        size=Size.where("id=?", @stock.size_id).first
+        style_part=style.style_code
+          color_part= color.color_code
+          size_part=size.buttercups_size
+        already_sold.times do |n|
+          
+           s=StockItem.new
+        s.stock_id=@stock.id
+       
+        s.barcode_old="#{style_part}#{color_part}#{size_part}"
+         s.sold=true
+        s.save
+      end
+    elsif  params[:stock][:type_old]=="NEW"
+      new_quatity=params[:stock][:quantity_total].to_i
+        product=Product.where("id=?", @stock.product_id).first
+        style=Style.where("id=?",product.style_id).first
+        color=Color.where("id=?", @stock.color_id).first
+        size=Size.where("id=?", @stock.size_id).first
+        style_part=style.style_code
+          color_part= color.color_code
+          size_part=size.buttercups_size
+      new_quatity.times do |n|
+        s=StockItem.new
+        s.stock_id=@stock.id
+        s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+        s.sold=false
+        s.save 
+      end
+    end
     respond_with(@stock)
   end
 
@@ -42,6 +98,6 @@ class StocksController < ApplicationController
     end
 
     def stock_params
-      params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange)
+      params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange,:type_old,:barcode_old)
     end
 end
