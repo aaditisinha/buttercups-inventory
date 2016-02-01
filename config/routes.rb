@@ -1,9 +1,7 @@
 Rails.application.routes.draw do
   resources :product_types
 
-
   resources :dashboards
-
 
   mount RailsAdmin::Engine => '/admin', as: 'rails_admin'
   resources :sizes
@@ -12,20 +10,19 @@ Rails.application.routes.draw do
 
   resources :stock_items
 
-
   resources :stocks
 
   resources :products
 
   resources :styles
-  
 
-  devise_for :users
-
-  root :to => "dashboards#index"
+  devise_for :user
   get 'management-panel' =>  'dashboards#index',via: :all
+  # The priority is based upon order of creation: first created -> highest priorit
+  #match 'management-panel',to: 'dashboards#index',via: :all
+root "dashboards#index"  
+# The priority is based upon order of creation: first created -> highest priority.
 
-  # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
   # You can have the root of your site routed with "root"

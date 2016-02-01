@@ -49,6 +49,6 @@ test:
 #
 production:
   <<: *default
-  database: rails
-  username: rails
-  password: ya1svnb82F
+  database: butter_inventory
+  username: root
+  password: buttercups123
