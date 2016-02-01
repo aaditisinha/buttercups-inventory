@@ -64,7 +64,7 @@ class StocksController < ApplicationController
         s.stock_id=@stock.id
 
         if style.product_type.name="ACCESSORIES"
-          s.barcode_old="#{style_part}#{color_part}#{size_part}"
+          s.barcode_old="#{style_part}#{color_part}"
         else
        s.barcode_old="#{style_part}#{color_part}#{size_part}"
      end
@@ -86,7 +86,7 @@ class StocksController < ApplicationController
         s=StockItem.new
         s.stock_id=@stock.id
         if style.product_type.name="ACCESSORIES"
-          s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+          s.barcode="#{style_part}#{color_part}#{n+1}"
         else
        s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
      end
