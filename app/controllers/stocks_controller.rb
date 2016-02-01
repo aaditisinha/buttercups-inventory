@@ -39,7 +39,6 @@ class StocksController < ApplicationController
          
         s=StockItem.new
         s.stock_id=@stock.id
-        byebug
         if style.product_type.name="ACCESSORIES"
           s.barcode_old="#{style_part}#{color_part}#{size_part}"
         else
