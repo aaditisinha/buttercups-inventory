@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  resources :exchanges
+
+  resources :returns
+
+  resources :orders
+
   resources :product_types
 
  
@@ -19,6 +25,9 @@ Rails.application.routes.draw do
 
   devise_for :user
   get 'management-panel' =>  'dashboards#index',via: :all
+
+  get 'inwards'=>'stock_items#inward_item',via: :all
+  get 'outward'=>'stock_items#outward_item',via: :all
   # The priority is based upon order of creation: first created -> highest priorit
   #match 'management-panel',to: 'dashboards#index',via: :all
 # The priority is based upon order of creation: first created -> highest priority.

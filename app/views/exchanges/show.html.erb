@@ -1,0 +1,19 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Order code:</strong>
+  <%= @exchange.order_code %>
+</p>
+
+<p>
+  <strong>Comments:</strong>
+  <%= @exchange.comments %>
+</p>
+
+<p>
+  <strong>Exchange:</strong>
+  <%= @exchange.exchange_id %>
+</p>
+
+<%= link_to 'Edit', edit_exchange_path(@exchange) %> |
+<%= link_to 'Back', exchanges_path %>

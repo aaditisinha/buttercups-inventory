@@ -35,6 +35,12 @@ class StockItemsController < ApplicationController
     @stock_item.destroy
     respond_with(@stock_item)
   end
+  def inward_item
+ @stock_items = StockItem.search(params[:search])
+end
+def outward_item
+ @stock_items = StockItem.search(params[:search])
+end
 
   private
     def set_stock_item

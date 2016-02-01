@@ -6,6 +6,7 @@
   <thead>
     <tr>
       <th>Barcode</th>
+      <th>OLD Barcode</th>
       <th>Old serial</th>
       <th>Stock</th>
       <th>Inward</th>
@@ -21,6 +22,7 @@
     <% @stock_items.each do |stock_item| %>
       <tr>
         <td><%= stock_item.barcode %></td>
+        <td><%= stock_item.barcode_old %></td>
         <td><%= stock_item.old_serial %></td>
         <td><%= stock_item.stock_id %></td>
         <td><%= stock_item.inward %></td>

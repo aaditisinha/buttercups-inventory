@@ -36,10 +36,15 @@ class StocksController < ApplicationController
           color_part= color.color_code
           size_part=size.buttercups_size
       new_quatity.times do
-           byebug
+         
         s=StockItem.new
         s.stock_id=@stock.id
+        byebug
+        if style.product_type.name="ACCESSORIES"
+          s.barcode_old="#{style_part}#{color_part}#{size_part}"
+        else
        s.barcode_old="#{style_part}#{color_part}#{size_part}"
+     end
         s.sold=false
         s.save
         
@@ -57,8 +62,14 @@ class StocksController < ApplicationController
           
            s=StockItem.new
         s.stock_id=@stock.id
+
+        if style.product_type.name="ACCESSORIES"
+          s.barcode_old="#{style_part}#{color_part}#{size_part}"
+        else
+       s.barcode_old="#{style_part}#{color_part}#{size_part}"
+     end
        
-        s.barcode_old="#{style_part}#{color_part}#{size_part}"
+       
          s.sold=true
         s.save
       end
@@ -74,7 +85,11 @@ class StocksController < ApplicationController
       new_quatity.times do |n|
         s=StockItem.new
         s.stock_id=@stock.id
-        s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+        if style.product_type.name="ACCESSORIES"
+          s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+        else
+       s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+     end
         s.sold=false
         s.save 
       end

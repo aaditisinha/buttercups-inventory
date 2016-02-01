@@ -1,0 +1,5 @@
+ <%= form_tag(outwards_path, :method => "get", id: "search-form1") do %>
+    <%= text_field_tag :search, params[:search] %>
+    <%= submit_tag "Search", :name => nil ,:class=>"btn btn-info"%>
+  </p>
+<% end %>

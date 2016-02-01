@@ -1,0 +1,14 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>Order code:</strong>
+  <%= @return.order_code %>
+</p>
+
+<p>
+  <strong>Comments:</strong>
+  <%= @return.comments %>
+</p>
+
+<%= link_to 'Edit', edit_return_path(@return) %> |
+<%= link_to 'Back', returns_path %>
