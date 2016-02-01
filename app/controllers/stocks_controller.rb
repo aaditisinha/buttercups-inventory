@@ -69,8 +69,8 @@ class StocksController < ApplicationController
         color=Color.where("id=?", @stock.color_id).first
         size=Size.where("id=?", @stock.size_id).first
         style_part=style.style_code
-          color_part= color.color_code
-          size_part=size.buttercups_size
+        color_part= color.color_code
+        size_part=size.buttercups_size
       new_quatity.times do |n|
         s=StockItem.new
         s.stock_id=@stock.id
@@ -98,6 +98,6 @@ class StocksController < ApplicationController
     end
 
     def stock_params
-      params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange,:type_old,:barcode_old)
+      params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange,:type_old,:barcode_old,:quantity_giveaway,:quantity_sample)
     end
 end

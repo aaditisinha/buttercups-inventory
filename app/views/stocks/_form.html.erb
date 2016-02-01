@@ -16,21 +16,14 @@
     <%= f.label :product_id %><br>
     
 
-
-
-   
-
     <%= f.select :type_old, options_for_select([['OLD', "OLD"], ['NEW', "NEW"]]) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select TYPE"%>
 
   </div>
 
   <div class="field">
     <%= f.label :product_id %><br>
-    
 
-
-
-     <% product_array = Product.all.map { |type| [type.name, type.id] } %>
+     <% product_array = Product.all.map { |type| ["#{type.name}-#{type.color_name}", type.id] } %>
 
     <%= f.select :product_id, options_for_select(product_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product"%>
 
@@ -75,6 +68,14 @@
   </div>
    <div class="field">
     <%= f.label :quantity_sold %><br>
+    <%= f.number_field :quantity_sold %>
+  </div>
+   <div class="field">
+    <%= f.label :quantity_giveaway %><br>
+    <%= f.number_field :quantity_sold %>
+  </div>
+   <div class="field">
+    <%= f.label :quantity_sample %><br>
     <%= f.number_field :quantity_sold %>
   </div>
   <div class="actions">

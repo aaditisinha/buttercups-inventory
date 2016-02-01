@@ -23,7 +23,11 @@
   </div>
   <div class="field">
     <%= f.label :product_type %><br>
-    <%= f.text_field :product_type %>
+   
+
+     <% prodtype_array = ProductType.where("is_active=?",true).map { |type| [type.name,type.name] } %>
+
+    <%= f.select :product_type, options_for_select(prodtype_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product Type  "%>
   </div>
   <div class="actions">
     <%= f.submit "UPDATE",:class=>"btn btn-success"%>

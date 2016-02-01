@@ -15,22 +15,40 @@
 
   <div class="field">
     <%= f.label :name %><br>
-    <%= f.text_field :name %>
+   <% style_array = Style.all.map { |type| [type.name, type.name] } %>
+
+    <%= f.select :name, options_for_select( style_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product Name "%>
   </div>
   <div class="field">
     <%= f.label :cost_price %><br>
     <%= f.text_field :cost_price %>
   </div>
   <div class="field">
-    <%= f.label :product_type_id %><br>
-    <%= f.text_field :product_type_id %>
+
+ <%= f.label :product_type_id %><br>
+     <% prodtype_array = ProductType.where("is_active=?",true).map { |type| [type.name, type.id] } %>
+
+    <%= f.select :product_type_id, options_for_select(prodtype_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product Type  "%>
+
+  
   </div>
   <div class="field">
-    <%= f.label :style_id %><br>
-    <%= f.number_field :style_id %>
+     <%= f.label :style_id %><br>
+    <% style_array = Style.all.map { |type| [type.name, type.id] } %>
+
+    <%= f.select :style_id, options_for_select( style_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Style Name "%>
+
+   
+
   </div>
+  <div class="field">
+    <%= f.label :color_name  %><br>
+     <% color_array = Color.all.map { |type| [type.color_name,type.color_name] } %>
+    <%= f.select :color_name, options_for_select(color_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select color"%>
+  </div>
+
   <div class="actions">
-    <%= f.submit %>
+    <%= f.submit "UPDATE",:class=>"btn btn-success"%>
   </div>
 <% end %>
 </div>
