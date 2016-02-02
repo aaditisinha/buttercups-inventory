@@ -17,8 +17,8 @@
       <tr>
         <td><%= ProductType.where("id=?",size.product_type_id).first.name %></td>
         <td><%= size.buttercups_size %></td>
-        <td><%= link_to 'Show', size %></td>
-        <td><%= link_to 'Edit', edit_size_path(size) %></td>
+       <!--  <td><%= link_to 'Show', size %></td> -->
+        <td><%= link_to 'Edit', edit_size_path(size),:class=>"btn btn-warning" %></td>
       <!--   <td><%= link_to 'Destroy', size, method: :delete, data: { confirm: 'Are you sure?' } %></td> -->
       </tr>
     <% end %>
