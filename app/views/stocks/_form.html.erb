@@ -13,7 +13,7 @@
     </div>
   <% end %>
   <div class="field">
-    <%= f.label :product_id %><br>
+    <%= f.label :product_id %>:
     
 
     <%= f.select :type_old, options_for_select([['OLD', "OLD"], ['NEW', "NEW"]]) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select TYPE"%>
@@ -21,7 +21,7 @@
   </div>
 
   <div class="field">
-    <%= f.label :product_id %><br>
+    <%= f.label :product_id %>:
 
      <% product_array = Product.all.map { |type| ["#{type.name}-#{type.color_name}", type.id] } %>
 
@@ -29,57 +29,57 @@
 
   </div>
   <div class="field">
-    <%= f.label :size_id %><br>
+    <%= f.label :size_id %>:
 
      <% size_array = Size.all.map { |type| [type.buttercups_size, type.id] } %>
 
     <%= f.select :size_id, options_for_select(size_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select size"%>
   </div>
   <div class="field">
-    <%= f.label :color_id %><br>
+    <%= f.label :color_id %>:
 
      <% color_array = Color.all.map { |type| [type.color_name, type.id] } %>
 
     <%= f.select :color_id, options_for_select(color_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select color"%>
   </div>
   <div class="field">
-    <%= f.label :quantity_received %><br>
+    <%= f.label :quantity_received %>:
     <%= f.number_field :quantity_received %>
   </div>
   <div class="field">
-    <%= f.label :quantity_total %>(inhand)<br>
+    <%= f.label :quantity_total %>(inhand):
     <%= f.number_field :quantity_total %>
   </div>
   <div class="field">
-    <%= f.label :quantity_inward %>(inhand)<br>
+    <%= f.label :quantity_inward %>(inhand):
     <%= f.number_field :quantity_inward %>
   </div>
   <div class="field">
-    <%= f.label :quantity_outward %>(begin with 0)<br>
+    <%= f.label :quantity_outward %>(begin with 0):
     <%= f.number_field :quantity_outward %>
   </div>
   <div class="field">
-    <%= f.label :quantity_return %><br>
+    <%= f.label :quantity_return %>:
     <%= f.number_field :quantity_return %>
   </div>
   <div class="field">
-    <%= f.label :quantity_exchange %><br>
+    <%= f.label :quantity_exchange %>:
     <%= f.number_field :quantity_exchange %>
   </div>
    <div class="field">
-    <%= f.label :quantity_sold %><br>
+    <%= f.label :quantity_sold %>:
     <%= f.number_field :quantity_sold %>
   </div>
    <div class="field">
-    <%= f.label :quantity_giveaway %><br>
+    <%= f.label :quantity_giveaway %>:
     <%= f.number_field :quantity_sold %>
   </div>
    <div class="field">
-    <%= f.label :quantity_sample %><br>
+    <%= f.label :quantity_sample %>:
     <%= f.number_field :quantity_sold %>
   </div>
    <div class="field">
-    <%= f.label :quantity_damaged %><br>
+    <%= f.label :quantity_damaged %>:
     <%= f.number_field :quantity_damaged %>
   </div>
   <div class="actions">
