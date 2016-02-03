@@ -63,3 +63,9 @@ img.logo_image{
 .white_background{
   background-color: #fff!important;
 }
+a:hover{
+
+  background-color:transparent!important;
+  color:#BCE2DB!important;
+  text-decoration: none!important;
+  }

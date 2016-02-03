@@ -42,6 +42,6 @@ class ReturnsController < ApplicationController
     end
 
     def return_params
-      params.require(:return).permit(:order_code, :comments)
+      params.require(:return).permit(:order_code, :comments,:returned_on)
     end
 end

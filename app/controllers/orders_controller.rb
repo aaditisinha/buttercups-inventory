@@ -4,7 +4,7 @@ class OrdersController < ApplicationController
   respond_to :html
 
   def index
-    @orders = Order.all
+     @orders = Order.search(params[:search])
     respond_with(@orders)
   end
 
@@ -42,6 +42,6 @@ class OrdersController < ApplicationController
     end
 
     def order_params
-      params.require(:order).permit(:order_code)
+      params.require(:order).permit(:order_code,:order_placed_on,:dispatched_on,:packed_on)
     end
 end

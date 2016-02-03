@@ -12,38 +12,50 @@
       </ul>
     </div>
   <% end %>
-
-  <div class="field">
-    <%= f.label :barcode %><br>
-    <%= f.text_field :barcode %>
+ <%prod=Product.where("id=?",@stock_item.stock.product_id).first %>
+ <div class="field">
+   Product
+   <%=prod.name %>-<%=prod.color_name%>
   </div>
   <div class="field">
-    <%= f.label :old_serial %><br>
+    <%= f.label :barcode %>:
+    <%= @stock_item.barcode || @stock_item.barcode_old  %>
+  </div>
+<!--  <%if @stock_item.barcode_old %>
+  <div class="field">
+    <%= f.label :old_serial %>
     <%= f.number_field :old_serial %>
   </div>
+ <%end%> -->
+  
   <div class="field">
-    <%= f.label :stock_id %><br>
-    <%= f.number_field :stock_id %>
-  </div>
-  <div class="field">
-    <%= f.label :inward %><br>
+    <%= f.label :inward %>
     <%= f.check_box :inward %>
   </div>
+  <%if @stock_item.inward==true || @stock_item.barcode_old %>
   <div class="field">
-    <%= f.label :outward %><br>
+    <%= f.label :outward %>
     <%= f.check_box :outward %>
   </div>
+  <%end%>
   <div class="field">
-    <%= f.label :order_id %><br>
-    <%= f.number_field :order_id %>
+    <%= f.label :order_id %>
+     <% order_array = Return.all.map { |type| [type.order_code, type.id] } %>
+    <%= f.select :return_id , options_for_select(order_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Order Code"%>
+  
   </div>
   <div class="field">
-    <%= f.label :return_id %><br>
-    <%= f.number_field :return_id %>
+      <%= f.label :return_id %>
+    <% return_array = Return.all.map { |type| [type.return_code, type.id] } %>
+    <%= f.select :return_id , options_for_select(return_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Return Code"%>
   </div>
   <div class="field">
-    <%= f.label :exchange_id %><br>
-    <%= f.number_field :exchange_id %>
+     <%= f.label :exchange_id %>
+     <% exchange_array = Exchange.all.map { |type| [type.exchange_code, type.id] } %>
+    <%= f.select :exchange_id, options_for_select(exchange_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Exchange Code"%>
+
+   
+  
   </div>
   <div class="actions">
     <%= f.submit "UPDATE",:class=>"btn btn-success"%>

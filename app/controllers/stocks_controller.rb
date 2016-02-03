@@ -44,6 +44,8 @@ class StocksController < ApplicationController
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
                 end
+                s.inward=true
+                s.outward=false
                 s.sold=false
                 s.save
             end
@@ -56,6 +58,7 @@ class StocksController < ApplicationController
             style_part=style.style_code
             color_part= color.color_code
             size_part=size.buttercups_size
+
             already_sold.times do |n|
 
                 s=StockItem.new
@@ -66,8 +69,8 @@ class StocksController < ApplicationController
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
                 end
-
-
+                s.inward=false
+                s.outward=false
                 s.sold=true
                 s.save
             end
@@ -88,7 +91,10 @@ class StocksController < ApplicationController
                 else
                     s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
                 end
+                s.inward=false
                 s.sold=false
+                s.inward=false
+                s.outward=false
                 s.save 
             end
         end

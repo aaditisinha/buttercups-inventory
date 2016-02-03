@@ -36,10 +36,10 @@ class StockItemsController < ApplicationController
     respond_with(@stock_item)
   end
   def inward_item
- @stock_items = StockItem.search(params[:search])
+ @stock_items = StockItem.search(params[:search]).where("inward=?",true)
 end
 def outward_item
- @stock_items = StockItem.search(params[:search])
+ @stock_items = StockItem.search(params[:search]).where("inward=?",true)
 end
 
   private
