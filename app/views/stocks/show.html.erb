@@ -46,6 +46,14 @@
   <strong>Quantity exchange:</strong>
   <%= @stock.quantity_exchange %>
 </p>
+<p>
+  <strong>Quantity Giveaway:</strong>
+  <%= @stock.quantity_giveaway %>
+</p>
+<p>
+  <strong>Quantity Damaged:</strong>
+  <%= @stock.quantity_damaged %>
+</p>
 
 <%= link_to 'Edit', edit_stock_path(@stock) %> |
 <%= link_to 'Back', stocks_path %>
