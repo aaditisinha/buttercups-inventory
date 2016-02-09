@@ -26,6 +26,9 @@
     <% @orders.each do |order| %>
       <tr>
         <td><%= order.order_code %></td>
+        <td><%= order.order_placed_on%></td>
+        <td><%= order.dispatched_on %></td>
+        <td><%= order.packed_on %></td>
      <!--    <td><%= link_to 'Show', order %></td> -->
         <td><%= link_to 'Edit', edit_order_path(order) %></td>
       <!--   <td><%= link_to 'Destroy', order, method: :delete, data: { confirm: 'Are you sure?' } %></td> -->

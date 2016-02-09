@@ -1,0 +1,41 @@
+<div class="row zero_padding_and_margin">
+ <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
+  <%= form_for(@sample) do |f| %>
+  <% if @sample.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@sample.errors.count, "error") %> prohibited this sample from being saved:</h2>
+
+      <ul>
+      <% @sample.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :sample_code %><br>
+    <%= f.text_field :sample_code %>
+  </div>
+  <div class="field">
+    <%= f.label :place %><br>
+    <%= f.text_field :place %>
+  </div>
+  <div class="field">
+    <%= f.label :reason %><br>
+    <%= f.text_area :reason %>
+  </div>
+  <div class="field">
+    <%= f.label :given_on %><br>
+    <%= f.date_select :given_on %>
+  </div>
+  <div class="field">
+    <%= f.label :stock_item_id %><br>
+    <%= f.number_field :stock_item_id %>
+  </div>
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>
+</div>
+</div>
