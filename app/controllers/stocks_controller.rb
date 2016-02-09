@@ -22,9 +22,6 @@ class StocksController < ApplicationController
 
     def create
         @stock = Stock.new(stock_params)
-
-
-        @stock.save
         if params[:stock][:type_old]=="OLD"
             new_quatity=params[:stock][:quantity_total].to_i
 
@@ -98,6 +95,7 @@ class StocksController < ApplicationController
                 s.save 
             end
         end
+           @stock.save
         respond_with(@stock)
     end
 
