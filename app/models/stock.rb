@@ -33,6 +33,7 @@ class Stock < ActiveRecord::Base
 
   		end
   end
+
     
 
 
@@ -45,6 +46,7 @@ class Stock < ActiveRecord::Base
             style=Style.where("id=?",product.style_id).first
             color=Color.where("id=?", stock.color_id).first
             size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
             style_part=style.style_code
             color_part= color.color_code
             size_part=size.buttercups_size
@@ -52,7 +54,7 @@ class Stock < ActiveRecord::Base
                 s=StockItem.new
                 s.stock_id=stock.id
                 if style.product_type.name=="ACCESSORIES"
-                    s.barcode_old="#{style_part}#{color_part}"
+                    s.barcode_old="#{style_part}#{product_acc}"
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
                 end
@@ -67,6 +69,7 @@ class Stock < ActiveRecord::Base
             style=Style.where("id=?",product.style_id).first
             color=Color.where("id=?", stock.color_id).first
             size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
             style_part=style.style_code
             color_part= color.color_code
             size_part=size.buttercups_size
@@ -77,7 +80,7 @@ class Stock < ActiveRecord::Base
                 s.stock_id=stock.id
 
                 if style.product_type.name=="ACCESSORIES"
-                    s.barcode_old="#{style_part}#{color_part}"
+                    s.barcode_old="#{style_part}#{product_acc}"
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
                 end
@@ -92,6 +95,7 @@ class Stock < ActiveRecord::Base
             style=Style.where("id=?",product.style_id).first
             color=Color.where("id=?", stock.color_id).first
             size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
             style_part=style.style_code
             color_part= color.color_code
             size_part=size.buttercups_size
@@ -99,7 +103,7 @@ class Stock < ActiveRecord::Base
                 s=StockItem.new
                 s.stock_id=stock.id
                 if style.product_type.name=="ACCESSORIES"
-                    s.barcode="#{style_part}#{color_part}#{n+1}"
+                    s.barcode="#{style_part}#{product_acc}#{n+1}"
                 else
                     s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
                 end

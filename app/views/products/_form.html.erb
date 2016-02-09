@@ -46,6 +46,10 @@
      <% color_array = Color.all.map { |type| [type.color_name,type.color_name] } %>
     <%= f.select :color_name, options_for_select(color_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select color"%>
   </div>
+   <div class="field">
+    <%= f.label :accessory_code %><br>
+    <%= f.text_field :accessory_code %>
+  </div>
 
   <div class="actions">
     <%= f.submit "UPDATE",:class=>"btn btn-success"%>
