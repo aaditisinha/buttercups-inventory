@@ -36,8 +36,8 @@ class Stock < ActiveRecord::Base
 
     
  def self.stock_items_generate_specific
-    stock_all=Stock.find_by_id(228)
-    stock_all.each do |stock|
+    stock=Stock.find_by_id(228)
+  
     if stock.type_old=="OLD"
             new_quatity=stock.quantity_inward.to_i
             product=Product.where("id=?", stock.product_id).first
@@ -112,7 +112,7 @@ class Stock < ActiveRecord::Base
                 s.save 
             end
         end
-    end
+   
   end
 
   def self.stock_items_generate
