@@ -15,6 +15,7 @@
   <thead>
     <tr>
       <th>Order code</th>
+      <th>Items</th>
       <th>Placed on</th>
       <th>Packed on</th>
       <th>Dispatched on</th>
@@ -26,6 +27,13 @@
     <% @orders.each do |order| %>
       <tr>
         <td><%= order.order_code %></td>
+        <td><% stock_items=StockItem.where("order_id=?",order.id) %>
+          <%stock_items.each do |stock_item|%>
+               <%prod=Product.where("id=?", stock_item.stock.product_id).first %>
+               (<%= stock_item.barcode || stock_item.barcode_old %>) <%=prod.name %>-<%=prod.color_name%>-
+              <%= stock_item.stock.size.buttercups_size %><br/>
+          <%end%>
+        </td>
         <td><%= order.order_placed_on%></td>
         <td><%= order.dispatched_on %></td>
         <td><%= order.packed_on %></td>
