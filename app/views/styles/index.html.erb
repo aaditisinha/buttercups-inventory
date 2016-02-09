@@ -21,7 +21,7 @@
       <tr>
         <td><%= style.style_code %></td>
         <td><%= style.name %></td>
-        <td><%= style.product_type.try(:name) %></td>
+        <td><%= ProductType.where("id=?",style.product_type_id).first.name%></td>
         <td><%= style.products.count %> variations 
           <%if style.products.count>1 %> , 
           <% style.products.each do |p|%>

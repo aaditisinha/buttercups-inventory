@@ -8,6 +8,27 @@ class Stock < ActiveRecord::Base
   		stock_all.each do |stock|
   			stock.quantity_total=stock.quantity_inward
   			stock.quantity_sold=stock.quantity_outward
+  			if stock.quantity_exchange.nil?
+  				stock.quantity_exchange=0
+  			end
+  			if stock.quantity_return.nil?
+  				stock.quantity_return=0
+  			end
+  			if stock.quantity_giveaway.nil?
+  				stock.quantity_giveaway=0
+  			end
+  			if stock.quantity_damaged.nil?
+  				stock.quantity_damaged=0
+  			end
+  			if stock.quantity_sample.nil?
+  				stock.quantity_sample=0
+  			end
+  			if stock.quantity_sold.nil?
+  				stock.quantity_sold=0
+  			end
+  			if stock.quantity_outward.nil?
+  				stock.quantity_outward=0
+  			end
   			stock.save
 
   		end
