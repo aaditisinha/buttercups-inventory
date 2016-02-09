@@ -27,6 +27,8 @@
   </thead>
 
   <tbody>
+   <% if @stock_items &&  @stock_items.size>=0 %>
+
     <% @stock_items.each do |stock_item| %>
       <tr>
       	  <%prod=Product.where("id=?", stock_item.stock.product_id).first %>
@@ -44,6 +46,8 @@
        <!--  <td><%= link_to 'Destroy', stock_item, method: :delete, data: { confirm: 'Are you sure?' } %></td> -->
       </tr>
     <% end %>
+        <%else%>
+    <%end%>
   </tbody>
 </table>
 
