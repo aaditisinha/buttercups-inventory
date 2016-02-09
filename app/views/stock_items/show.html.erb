@@ -28,7 +28,7 @@
 
 <p>
   <strong>Order:</strong>
-  <%= @stock_item.order_id %>
+  <%= Order.where("id=?",@stock_item.order_id).first.order_code %>
 </p>
 
 <p>
@@ -40,6 +40,7 @@
   <strong>Exchange:</strong>
   <%= @stock_item.exchange_id %>
 </p>
+ <a href="/outwards" class="btn btn-info-main">NEW OUTWARDS</a><br/>
 
 <%= link_to 'Edit', edit_stock_item_path(@stock_item) %> |
 <%= link_to 'Back', stock_items_path %>
