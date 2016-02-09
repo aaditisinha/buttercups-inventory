@@ -33,6 +33,7 @@ class Stock < ActiveRecord::Base
 
   		end
   end
+    
 
 
   def self.stock_items_generate
@@ -48,10 +49,9 @@ class Stock < ActiveRecord::Base
             color_part= color.color_code
             size_part=size.buttercups_size
             new_quatity.times do
-
                 s=StockItem.new
                 s.stock_id=stock.id
-                if style.product_type.name="ACCESSORIES"
+                if style.product_type.name=="ACCESSORIES"
                     s.barcode_old="#{style_part}#{color_part}"
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
@@ -76,7 +76,7 @@ class Stock < ActiveRecord::Base
                 s=StockItem.new
                 s.stock_id=stock.id
 
-                if style.product_type.name="ACCESSORIES"
+                if style.product_type.name=="ACCESSORIES"
                     s.barcode_old="#{style_part}#{color_part}"
                 else
                     s.barcode_old="#{style_part}#{color_part}#{size_part}"
@@ -98,7 +98,7 @@ class Stock < ActiveRecord::Base
             new_quatity.times do |n|
                 s=StockItem.new
                 s.stock_id=stock.id
-                if style.product_type.name="ACCESSORIES"
+                if style.product_type.name=="ACCESSORIES"
                     s.barcode="#{style_part}#{color_part}#{n+1}"
                 else
                     s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
