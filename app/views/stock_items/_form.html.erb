@@ -41,7 +41,7 @@
   <div class="field">
     <%= f.label :order_id %>
      <% order_array = Order.all.map { |type| [type.order_code, type.id] } %>
-    <%= f.select :return_id , options_for_select(order_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Order Code"%>
+    <%= f.select :rorder_id , options_for_select(order_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Order Code"%>
   
   </div>
   <div class="field">
