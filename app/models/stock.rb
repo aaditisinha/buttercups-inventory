@@ -35,7 +35,85 @@ class Stock < ActiveRecord::Base
   end
 
     
+ def self.stock_items_generate_specific
+    stock_all=Stock.find_by_id(228)
+    stock_all.each do |stock|
+    if stock.type_old=="OLD"
+            new_quatity=stock.quantity_inward.to_i
+            product=Product.where("id=?", stock.product_id).first
+            style=Style.where("id=?",product.style_id).first
+            color=Color.where("id=?", stock.color_id).first
+            size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
+            style_part=style.style_code
+            color_part= color.color_code
+            size_part=size.buttercups_size
+            new_quatity.times do
+                s=StockItem.new
+                s.stock_id=stock.id
+                if style.product_type.name=="ACCESSORIES"
+                    s.barcode_old="#{style_part}#{product_acc}"
+                else
+                    s.barcode_old="#{style_part}#{color_part}#{size_part}"
+                end
+                s.inward=true
+                s.outward=false
+                s.sold=false
+                s.save
+            end
 
+            already_sold= stock.quantity_sold.to_i
+            product=Product.where("id=?", stock.product_id).first
+            style=Style.where("id=?",product.style_id).first
+            color=Color.where("id=?", stock.color_id).first
+            size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
+            style_part=style.style_code
+            color_part= color.color_code
+            size_part=size.buttercups_size
+
+            already_sold.times do |n|
+
+                s=StockItem.new
+                s.stock_id=stock.id
+
+                if style.product_type.name=="ACCESSORIES"
+                    s.barcode_old="#{style_part}#{product_acc}"
+                else
+                    s.barcode_old="#{style_part}#{color_part}#{size_part}"
+                end
+                s.inward=false
+                s.outward=false
+                s.sold=true
+                s.save
+            end
+        elsif  stock.type_old=="NEW"
+            new_quatity=stock.quantity_inward.to_i
+            product=Product.where("id=?", stock.product_id).first
+            style=Style.where("id=?",product.style_id).first
+            color=Color.where("id=?", stock.color_id).first
+            size=Size.where("id=?", stock.size_id).first
+            product_acc=Product.where("id=?", stock.product_id).first.accessory_code
+            style_part=style.style_code
+            color_part= color.color_code
+            size_part=size.buttercups_size
+            new_quatity.times do |n|
+                s=StockItem.new
+                s.stock_id=stock.id
+                if style.product_type.name=="ACCESSORIES"
+                    s.barcode="#{style_part}#{product_acc}#{n+1}"
+                else
+                    s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+                end
+                s.inward=false
+                s.sold=false
+                s.inward=false
+                s.outward=false
+                s.save 
+            end
+        end
+    end
+  end
 
   def self.stock_items_generate
   	stock_all=Stock.all
