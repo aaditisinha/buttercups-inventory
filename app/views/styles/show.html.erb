@@ -14,7 +14,8 @@
 
 <p>
   <strong>Product type:</strong>
-  <%= @style.product_type.name %>
+
+  <%= ProductType.where("id=?",@style.product_type_id).first.name%>
 </p>
 
 <%= link_to 'Edit', edit_style_path(@style) %> |
