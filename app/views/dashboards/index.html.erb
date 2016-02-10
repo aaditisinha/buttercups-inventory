@@ -4,19 +4,24 @@
 <table class="table table-bordered zero_padding_and_margin">
   <thead>
     <tr>
+      <%if current_user.role=="ADMIN"%>
         <th class="text-center">PRODUCTS</th>
+        <%end%>
         <th class="text-center">INWARD</th>
         <th class="text-center">OUTWARD</th>
         <th class="text-center">RETURN</th>
         <th class="text-center">EXCHANGE</th>
           <th class="text-center">OTHERS</th>
+          <%if current_user.role=="ADMIN"%>
         <th class="text-center">REPORTS</th>
+        <%end%>
       
     </tr>
   </thead>
 
   <tbody>
       <tr>
+        <%if current_user.role=="ADMIN"%>
        <td class="text-center">
           <a href="/product_types" class="btn btn-info-main">PRODUCT TYPE</a><br/>
           <a href="/styles" class="btn btn-info-main">STYLE</a><br/>
@@ -26,6 +31,7 @@
           <a href="/stocks" class="btn btn-info-main">STOCK</a><br/>
           <a href="/stock_items" class="btn btn-info-main">STOCK ITEMS</a><br/>
        </td>
+       <%end%>
         <td class="text-center">
           <a  href="/inwards"  class="btn btn-info-main">INWARDS</a><br/>
           
@@ -54,6 +60,7 @@
              <a class="btn btn-info-main">SAMPLES</a><br/>
 
         </td>
+        <%if current_user.role=="ADMIN"%>
         <td class="text-center">
 
             <a class="btn btn-info-main">DAILY</a><br/>
@@ -61,6 +68,7 @@
             <a class="btn btn-info-main">MONTHLY</a><br/>
 
         </td>
+        <%end%>
           
       </tr>
  

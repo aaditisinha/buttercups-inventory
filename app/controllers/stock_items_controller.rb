@@ -40,13 +40,13 @@ class StockItemsController < ApplicationController
     @stock_items = StockItem.search(params[:search]).where("inward=?",false)
     else
     end
-end
-def outward_item
-  if params[:search]
-    @stock_items = StockItem.search(params[:search]).where("inward=?",true).where("outward=?",false)
-   else
   end
-end
+  def outward_item
+    if params[:search]
+      @stock_items = StockItem.search(params[:search]).where("inward=?",true).where("outward=?",false)
+     else
+    end
+  end
 
   private
     def set_stock_item
