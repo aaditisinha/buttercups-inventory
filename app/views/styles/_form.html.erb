@@ -25,7 +25,7 @@
     <%= f.label :product_type %><br>
    
 
-     <% prodtype_array = ProductType.where("is_active=?",true).map { |type| [type.id,type.name] } %>
+     <% prodtype_array = ProductType.where("is_active=?",true).map { |type| [type.name,type.id] } %>
 
     <%= f.select :product_type_id, options_for_select(prodtype_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product Type  "%>
   </div>
