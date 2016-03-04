@@ -2,6 +2,21 @@ class Stock < ActiveRecord::Base
     belongs_to :product
     belongs_to :size
     belongs_to :color
+    # before_save :total_stock_update_quantity
+
+    def total_stock_update_quantity
+        
+        q_received=self.quantity_received
+        q_sold=self.quantity_sold
+        q_exchange=self.quantity_exchange
+        q_return=self.quantity_return
+        q_giveaway=self.quantity_giveaway
+        q_sample=self.quantity_sample
+        q_damaged=self.quantity_damaged
+        q_total=(0||q_received)-(0||q_sold)-(0||q_exchange)+(0||q_return)-(0||q_giveaway)-(0||q_sample)
+        self.quantity_total=q_total
+
+    end
 
     def self.quantity_update
         stock_all=Stock.all
@@ -33,6 +48,7 @@ class Stock < ActiveRecord::Base
 
         end
     end
+
 
     def self.stock_modify
         stock_all=Stock.all
@@ -224,6 +240,41 @@ class Stock < ActiveRecord::Base
                 end
             elsif  stock.type_old=="NEW"
                 new_quatity=stock.quantity_inward.to_i
+                product=Product.where("id=?", stock.product_id).first
+                style=Style.where("id=?",product.style_id).first
+                color=Color.where("id=?", stock.color_id).first
+                size=Size.where("id=?", stock.size_id).first
+                product_acc=Product.where("id=?", stock.product_id).first.accessory_code
+                style_part=style.style_code
+                color_part= color.color_code
+                size_part=size.buttercups_size
+                new_quatity.times do |n|
+                    s=StockItem.new
+                    s.stock_id=stock.id
+                    if style.product_type.name=="ACCESSORIES"
+                        s.barcode="#{style_part}#{product_acc}#{n+1}"
+                    else
+                        s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+                    end
+                    s.inward=false
+                    s.sold=false
+                    s.inward=false
+                    s.outward=false
+                    s.save 
+                end
+            end
+        end
+    end
+
+
+
+    def self.stock_items_generate_new
+        stock_all=Stock.all
+        stock_all.each do |stock|
+           if  stock.type_old=="NEW"
+                new_quatity=stock.quantity_inward.to_i
+                stock.quantity_total=stock.quantity_inward.to_i
+                stock.save
                 product=Product.where("id=?", stock.product_id).first
                 style=Style.where("id=?",product.style_id).first
                 color=Color.where("id=?", stock.color_id).first
