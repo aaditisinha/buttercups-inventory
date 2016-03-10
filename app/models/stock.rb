@@ -5,18 +5,28 @@ class Stock < ActiveRecord::Base
     # before_save :total_stock_update_quantity
 
     def total_stock_update_quantity
-        
-        q_received=self.quantity_received
-        q_sold=self.quantity_sold
-        q_exchange=self.quantity_exchange
-        q_return=self.quantity_return
-        q_giveaway=self.quantity_giveaway
-        q_sample=self.quantity_sample
-        q_damaged=self.quantity_damaged
-        q_total=(0||q_received)-(0||q_sold)-(0||q_exchange)+(0||q_return)-(0||q_giveaway)-(0||q_sample)
-        self.quantity_total=q_total
+             self.quantity_damaged_new=self.quantity_damaged
+        self.quantity_received_new=self.quantity_received
+        self.quantity_sold_new=self.quantity_sold
+        self.quantity_exchange_new=self.quantity_exchange
+        self.quantity_return_new=self.quantity_return
+        self.quantity_giveaway_new=self.quantity_giveaway
+        self.quantity_sample_new=self.quantity_sample
+        self.quantity_total_new=self.quantity_total
+        self.save
+
+        q_received=self.quantity_received+quantity_received_new
+        q_sold=self.quantity_sold+quantity_sold_new
+        q_exchange=self.quantity_exchange+quantity_exchange_new
+        q_return=self.quantity_return+quantity_return_new
+        q_giveaway=self.quantity_giveaway+quantity_giveaway_new
+        q_sample=self.quantity_sample+quantity_sample_new
+        q_damaged=self.quantity_damaged+quantity_damaged_new
+        q_total_new=(0||q_received)-(0||q_sold)-(0||q_exchange)+(0||q_return)-(0||q_giveaway)-(0||q_sample)
+        self.quantity_total_new=q_total
 
     end
+
 
     def self.quantity_update
         stock_all=Stock.all
@@ -45,10 +55,8 @@ class Stock < ActiveRecord::Base
                 stock.quantity_outward=0
             end
             stock.save
-
         end
     end
-
 
     def self.stock_modify
         stock_all=Stock.all
@@ -106,8 +114,8 @@ class Stock < ActiveRecord::Base
     end
 
 
-    def self.stock_items_generate_specific
-        stock=Stock.find_by_id(589)
+    def self.stock_items_generate_specific(sid)
+        stock=Stock.find_by_id(sid)
 
         if stock.type_old=="OLD"
             new_quatity=stock.quantity_inward.to_i
@@ -159,7 +167,7 @@ class Stock < ActiveRecord::Base
                 s.save
             end
         elsif  stock.type_old=="NEW"
-            new_quatity=stock.quantity_inward.to_i
+            new_quatity=stock.quantity_received.to_i
             product=Product.where("id=?", stock.product_id).first
             style=Style.where("id=?",product.style_id).first
             color=Color.where("id=?", stock.color_id).first
