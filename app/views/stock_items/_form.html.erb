@@ -38,6 +38,12 @@
     <%= f.check_box :outward %>
   </div>
   <%end%>
+  <%if @stock_item.inward==false || @stock_item.barcode %>
+  <div class="field">
+    <%= f.label :inward %>
+    <%= f.check_box :inward %>
+  </div>
+  <%end%>
   <div class="field">
     <%= f.label :order_id %>
      <% order_array = Order.all.map { |type| [type.order_code, type.id] } %>
