@@ -112,6 +112,13 @@ class Stock < ActiveRecord::Base
             end
         end
     end
+     def self.stock_items_delete_specific(sid)
+        stock=Stock.find_by_id(sid)
+        stock_item=StockItem.where("stock_id=?",stock.id)
+        stock_item.each do |s|
+            s.delete
+        end
+    end
 
 
     def self.stock_items_generate_specific(sid)
@@ -182,7 +189,11 @@ class Stock < ActiveRecord::Base
                 if style.product_type.name=="ACCESSORIES"
                     s.barcode="#{style_part}#{product_acc}#{n+1}"
                 else
+                    if n>9
                     s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+                    else
+                         s.barcode="#{style_part}#{color_part}#{size_part}0#{n+1}"
+                    end
                 end
                 s.inward=false
                 s.sold=false
