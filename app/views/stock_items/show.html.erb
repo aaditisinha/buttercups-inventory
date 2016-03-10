@@ -28,7 +28,7 @@
 
 <p>
   <strong>Order:</strong>
-  <%= Order.where("id=?",@stock_item.order_id).first.order_code %>
+  <%= Order.where("id=?",@stock_item.order_id).first.try(:order_code) %>
 </p>
 
 <p>
