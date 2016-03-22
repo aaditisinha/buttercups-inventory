@@ -34,6 +34,8 @@ Rails.application.routes.draw do
 
   get 'inwards'=>'stock_items#inward_item',via: :all
   get 'outwards'=>'stock_items#outward_item',via: :all
+
+   get '/return-orders'=>"stock_items#return_order"
   # The priority is based upon order of creation: first created -> highest priorit
   #match 'management-panel',to: 'dashboards#index',via: :all
 # The priority is based upon order of creation: first created -> highest priority.

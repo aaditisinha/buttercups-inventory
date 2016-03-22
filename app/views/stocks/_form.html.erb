@@ -13,74 +13,153 @@
     </div>
   <% end %>
   <div class="field">
-    <%= f.label :product_id %>:
+   Product type:
+     <%if @stock.type_old%>
+      <%= @stock.type_old%>
+
+    <%else%>
     
 
     <%= f.select :type_old, options_for_select([['OLD', "OLD"], ['NEW', "NEW"]]) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select TYPE"%>
+    <%end%>
 
   </div>
 
   <div class="field">
     <%= f.label :product_id %>:
-
+    <%if @stock.product_id%>
+<%=Product.where("id=?",@stock.product_id).first.name%>
+    <%else%>
      <% product_array = Product.all.map { |type| ["#{type.name}-#{type.color_name}", type.id] } %>
 
     <%= f.select :product_id, options_for_select(product_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select Product"%>
+    <%end%>
 
   </div>
   <div class="field">
     <%= f.label :size_id %>:
+      <%if @stock.size_id%>
+<%=Size.where("id=?",@stock.size_id).first.buttercups_size%>
+    <%else%>
 
      <% size_array = Size.all.map { |type| [type.buttercups_size, type.id] } %>
 
     <%= f.select :size_id, options_for_select(size_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select size"%>
+    <%end%>
   </div>
   <div class="field">
     <%= f.label :color_id %>:
+      <%if @stock.color_id%>
+<%=Color.where("id=?",@stock.color_id).first.try(:color_name)%>
+    <%else%>
 
      <% color_array = Color.all.map { |type| [type.color_name, type.id] } %>
 
     <%= f.select :color_id, options_for_select(color_array) ,:class=>"form-control flat" ,:required=>:true,:prompt => "Select color"%>
+    <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_received %>:
+     <%if @stock.quantity_received%>
+       <%= @stock.quantity_received%>
+
+    <%else%>
     <%= f.number_field :quantity_received %>
+    <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_total %>(inhand):
+     <%if @stock.quantity_total%>
+       <%= @stock.quantity_total%>
+
+    <%else%>
     <%= f.number_field :quantity_total %>
+     <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_inward %>(inhand):
+     <%if @stock.quantity_inward%>
+          <%= @stock.quantity_inward%>
+
+
+    <%else%>
     <%= f.number_field :quantity_inward %>
+     <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_outward %>(begin with 0):
+     <%if @stock.quantity_outward%>
+      <%= @stock.quantity_outward%>
+
+    <%else%>
     <%= f.number_field :quantity_outward %>
+     <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_return %>:
+     <%if @stock.quantity_return%>
+          <%= @stock.quantity_return%>
+
+    <%else%>
     <%= f.number_field :quantity_return %>
+     <%end%>
   </div>
   <div class="field">
     <%= f.label :quantity_exchange %>:
-    <%= f.number_field :quantity_exchange %>
+  
+     <%if @stock.quantity_exchange%>
+
+   <%= @stock.quantity_exchange%>
+    <%else%>
+      <%= f.number_field :quantity_exchange %>
+     <%end%>
   </div>
    <div class="field">
     <%= f.label :quantity_sold %>:
+     <%if @stock.quantity_sold%>
+      <%= @stock.quantity_sold%>
+
+    <%else%>
     <%= f.number_field :quantity_sold %>
+     <%end%>
   </div>
    <div class="field">
     <%= f.label :quantity_giveaway %>:
+     <%if @stock.quantity_received%>
+        <%= @stock.quantity_received%>
+
+    <%else%>
     <%= f.number_field :quantity_giveaway %>
+     <%end%>
   </div>
    <div class="field">
     <%= f.label :quantity_sample %>:
+     <%if @stock.quantity_sample%>
+        <%= @stock.quantity_sample%>
+
+    <%else%>
     <%= f.number_field :quantity_sample %>
+     <%end%>
   </div>
    <div class="field">
     <%= f.label :quantity_damaged %>:
+     <%if @stock.quantity_damaged%>
+      <%= @stock.quantity_damaged%>
+
+    <%else%>
+
     <%= f.number_field :quantity_damaged %>
+     <%end%>
+  </div>
+    <div class="field">
+    <%= f.label :quantity_extra %>:
+     <%if @stock.quantity_extra%>
+      <%= @stock.quantity_extra%>
+
+    <%else%>
+
+    <%= f.number_field :quantity_extra %>
+     <%end%>
   </div>
   <div class="actions">
     <%= f.submit  "UPDATE",:class=>"btn btn-success"%>
