@@ -152,14 +152,10 @@
      <%end%>
   </div>
     <div class="field">
-    <%= f.label :extra_quantity %>:
-     <%if @stock.extra_quantity%>
-      <%= @stock.extra_quantity%>
-
-    <%else%>
+  
 
     <%= f.number_field :extra_quantity %>
-     <%end%>
+ 
   </div>
   <div class="actions">
     <%= f.submit  "UPDATE",:class=>"btn btn-success"%>
