@@ -2,10 +2,10 @@ class Stock < ActiveRecord::Base
     belongs_to :product
     belongs_to :size
     belongs_to :color
-    # before_save :total_stock_update_quantity
+  
 
     def total_stock_update_quantity
-             self.quantity_damaged_new=self.quantity_damaged
+        self.quantity_damaged_new=self.quantity_damaged
         self.quantity_received_new=self.quantity_received
         self.quantity_sold_new=self.quantity_sold
         self.quantity_exchange_new=self.quantity_exchange
@@ -309,6 +309,41 @@ class Stock < ActiveRecord::Base
                         s.barcode="#{style_part}#{product_acc}#{n+1}"
                     else
                         s.barcode="#{style_part}#{color_part}#{size_part}#{n+1}"
+                    end
+                    s.inward=false
+                    s.sold=false
+                    s.inward=false
+                    s.outward=false
+                    s.save 
+                end
+            end
+        end
+    end
+    def self.stock_items_generate_new_extra
+        stock_all=Stock.all
+        stock_all.each do |stock|
+           if  stock.type_old=="NEW" && stock.extra_quantity>0
+                new_quatity=stock.extra_quantity.to_i
+                offset=stock.quantity_received
+                stock.quantity_received=stock.quantity_received+new_quatity
+                stock.save
+                stock.extra_quantity=0
+                stock.save
+                product=Product.where("id=?", stock.product_id).first
+                style=Style.where("id=?",product.style_id).first
+                color=Color.where("id=?", stock.color_id).first
+                size=Size.where("id=?", stock.size_id).first
+                product_acc=Product.where("id=?", stock.product_id).first.accessory_code
+                style_part=style.style_code
+                color_part= color.color_code
+                size_part=size.buttercups_size
+                new_quatity.times do |n|
+                    s=StockItem.new
+                    s.stock_id=stock.id
+                    if style.product_type.name=="ACCESSORIES"
+                        s.barcode="#{style_part}#{product_acc}#{offset+n+1}"
+                    else
+                        s.barcode="#{style_part}#{color_part}#{size_part}#{offset+n+1}"
                     end
                     s.inward=false
                     s.sold=false
