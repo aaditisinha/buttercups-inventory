@@ -18,6 +18,7 @@
       <th>Giveaway</th>
       <th>Sample</th>
       <th>Damaged</th>
+      <th>Extra</th>
       <th ></th>
     </tr>
   </thead>
@@ -25,18 +26,19 @@
   <tbody>
     <% @stocks.each do |stock| %>
       <tr>
-        <td><%= stock.product.name %></td>
-        <td><%= stock.size.buttercups_size %></td>
-        <td><%= stock.color.color_name %></td>
+        <td>(<%= stock.id %>)<%= stock.product.name %></td>
+        <td>(<%= stock.size.id %>)<%= stock.size.buttercups_size %></td>
+        <td>(<%= stock.color.id %>)<%= stock.color.color_name %></td>
         <td><%= stock.quantity_received %></td>
-        <td><%= stock.quantity_total %></td>
+        <td><%= (stock.quantity_total.to_i)+(stock.extra_quantity.to_i) %></td>
         <td><%= stock.quantity_inward %></td>
         <td><%= stock.quantity_outward %></td>
         <td><%= stock.quantity_return %></td>
         <td><%= stock.quantity_exchange %></td>
         <td><%= stock.quantity_giveaway %></td>
         <td><%= stock.quantity_sample %></td>
-         <td><%= stock.quantity_damaged %></td>
+        <td><%= stock.quantity_damaged %></td>
+        <td><%= stock.extra_quantity%></td>
         <!-- <td><%= link_to 'Show', stock %></td> -->
         <td><%= link_to 'Edit', edit_stock_path(stock) ,:class=>"btn btn-warning" %></td>
        <!--  <td><%= link_to 'Destroy', stock, method: :delete, data: { confirm: 'Are you sure?' } %></td> -->
