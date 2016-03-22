@@ -152,13 +152,13 @@
      <%end%>
   </div>
     <div class="field">
-    <%= f.label :quantity_extra %>:
-     <%if @stock.quantity_extra%>
-      <%= @stock.quantity_extra%>
+    <%= f.label :extra_quantity %>:
+     <%if @stock.extra_quantity%>
+      <%= @stock.extra_quantity%>
 
     <%else%>
 
-    <%= f.number_field :quantity_extra %>
+    <%= f.number_field :extra_quantity %>
      <%end%>
   </div>
   <div class="actions">
