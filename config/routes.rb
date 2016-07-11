@@ -8,9 +8,12 @@ Rails.application.routes.draw do
   resources :exchanges
 
   resources :returns
+  
+    get "/order_returns" => "returns#order_return"
+    get "/stock_return/:id"=>"returns#stock_return"
 
   resources :orders
-
+  get '/all-orders-monthly/:month/:year'=>"orders#all_order_monthly_separation"
   resources :product_types
 
  
