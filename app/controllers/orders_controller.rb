@@ -11,7 +11,7 @@ class OrdersController < ApplicationController
     if (params[:search])
     @orders = Order.search(params[:search])
   else
-    @orders = Order.where("order_placed_on>=? AND order_placed_on<=?", @start_date,@end_date).order('order_placed_on').order('order_code')
+    @orders = Order.where("order_placed_on>=? AND order_placed_on<=?", @start_date,@end_date).order('order_code')
   end
     respond_with(@orders)
   end
