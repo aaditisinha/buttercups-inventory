@@ -2,6 +2,9 @@
 	padding:0px!important;
 	margin:0px!important;
 }
+.top_margin_20{
+  margin-top:20px;
+}
 .border_butter{
   border:1px solid #BCE2DB;
 }
@@ -68,4 +71,7 @@ a:hover{
   background-color:transparent!important;
   color:#BCE2DB!important;
   text-decoration: none!important;
+  }
+  .border_outer{
+    border:1px solid #f6f6f6;
   }
