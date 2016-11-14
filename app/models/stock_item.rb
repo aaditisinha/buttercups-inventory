@@ -39,6 +39,14 @@ class StockItem < ActiveRecord::Base
 	   		s.save
 	   	end
 	end
+
+	def self.sticky_inventory_update
+		m=StockItem.where("stock_id=? AND inward IS NULL" ,440)
+		m.times do |s|
+	   		s.outward=false
+	   		s.save
+	   	end
+	end
 	
 	def daily_stock_update_quantity
 	   	
