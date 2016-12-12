@@ -1,116 +1,154 @@
 <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-center  padding_20px" >
-<h1></h1>
+    <h1></h1>
+    <table class="table table-bordered zero_padding_and_margin">
+        <thead>
+            <tr>
+                <%if current_user.role=="ADMIN"%>
+                    <th class="text-center">PRODUCTS</th>
+                <%end%>
+                <th class="text-center">INWARD</th>
+                <th class="text-center">OUTWARD</th>
+                <th class="text-center">RETURN</th>
+                <th class="text-center">EXCHANGE</th>
+                <th class="text-center">OTHERS</th>
+                <%if current_user.role=="ADMIN"%>
+                    <th class="text-center">REPORTS</th>
+                    <th class="text-center">INVENTORY TALLY</th>
+                <%end%>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <%if current_user.role=="ADMIN"%>
+                    <td class="text-center">
+                        <a href="/product_types" class="btn btn-info-main">PRODUCT TYPE</a><br/>
+                        <a href="/styles" class="btn btn-info-main">STYLE</a><br/>
+                        <a href="/products" class="btn btn-info-main">PRODUCTS</a><br/>
+                        <a href="/colors" class="btn btn-info-main">COLORS</a><br/>
+                        <a href="/sizes" class="btn btn-info-main">SIZES</a><br/>
+                        <a href="/stocks" class="btn btn-info-main">STOCK</a><br/>
+                        <a href="/stock_items" class="btn btn-info-main">STOCK ITEMS</a><br/>
+                    </td>
+                <%end%>
+                <td class="text-center">
+                    <a  href="/inwards"  class="btn btn-info-main">INWARDS</a><br/>
+                </td>
+                <td class="text-center">
+                    <a href="/orders" class="btn btn-info-main">ORDERS</a><br/>
+                    <a href="/outwards" class="btn btn-info-main">OUTWARDS</a><br/>
 
-<table class="table table-bordered zero_padding_and_margin">
-  <thead>
-    <tr>
-      <%if current_user.role=="ADMIN"%>
-        <th class="text-center">PRODUCTS</th>
-        <%end%>
-        <th class="text-center">INWARD</th>
-        <th class="text-center">OUTWARD</th>
-        <th class="text-center">RETURN</th>
-        <th class="text-center">EXCHANGE</th>
-          <th class="text-center">OTHERS</th>
-          <%if current_user.role=="ADMIN"%>
-        <th class="text-center">REPORTS</th>
-        <%end%>
-      
-    </tr>
-  </thead>
+                </td>
+                <td class="text-center">
+                    <a href="/returns" class="btn btn-info-main">RETURN</a><br/>
 
-  <tbody>
-      <tr>
-        <%if current_user.role=="ADMIN"%>
-       <td class="text-center">
-          <a href="/product_types" class="btn btn-info-main">PRODUCT TYPE</a><br/>
-          <a href="/styles" class="btn btn-info-main">STYLE</a><br/>
-          <a href="/products" class="btn btn-info-main">PRODUCTS</a><br/>
-          <a href="/colors" class="btn btn-info-main">COLORS</a><br/>
-          <a href="/sizes" class="btn btn-info-main">SIZES</a><br/>
-          <a href="/stocks" class="btn btn-info-main">STOCK</a><br/>
-          <a href="/stock_items" class="btn btn-info-main">STOCK ITEMS</a><br/>
-       </td>
-       <%end%>
-        <td class="text-center">
-          <a  href="/inwards"  class="btn btn-info-main">INWARDS</a><br/>
-          
-        </td>
-        <td class="text-center">
-            <a href="/orders" class="btn btn-info-main">ORDERS</a><br/>
-                  <a href="/outwards" class="btn btn-info-main">OUTWARDS</a><br/>
+                </td>
+                <td class="text-center">
+                    <a href="/exchanges" class="btn btn-info-main">EXCHANGES</a><br/>
+                    <a href="/damages"  class="btn btn-info-main">DAMAGES</a><br/>
+                </td>
+                <td class="text-center">
+                    <a  href="/giveaways" class="btn btn-info-main">GIVE AWAY</a><br/>
+                    <a href="/samples" class="btn btn-info-main">SAMPLES</a><br/>
+                </td>
+                <%if current_user.role=="ADMIN"%>
+                    <td class="text-center">
+                        <a class="btn btn-info-main">DAILY</a><br/>
+                        <a class="btn btn-info-main">WEEKLY</a><br/>
+                        <a class="btn btn-info-main">MONTHLY</a><br/>
+                    </td>
 
+                    <td class="text-center">
+                        <a class="btn btn-info-main">BOOK INVENTORY</a><br/>
+                        <a class="btn btn-info-main">PHYSICAL INVENTORY</a><br/>
+                        <a class="btn btn-info-main">WEBSITE INVENTORY</a><br/>
+                    </td>
+                <%end%>
+            </tr>
+        </tbody>
+    </table>
+    <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-center top_margin_20" >
 
-                  <div class="panel panel-default">
-                            <div class="panel-heading">
-                                ALL ORDERS - MONTHLY
+        <table class="table table-bordered zero_padding_and_margin">
+            <tbody>
+                <tr>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            ALL ORDERS - MONTHLY
+                        </div>
+                        <div class="panel-body">
+
+                            <div class="col-lg-4 col-sm-4 col-md-4 col-xs-4 text-center  padding_20px" >
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        2015
+                                    </div>
+                                <div class="panel-body">
+
+                                    <a href="/all-orders-monthly/JAN/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Jan</a>
+                                    <a href="/all-orders-monthly/FEB/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Feb</a>
+                                    <a href="/all-orders-monthly/MAR/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">March</a>
+                                    <a href="/all-orders-monthly/APR/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">April</a>
+                                    <a href="/all-orders-monthly/MAY/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">May</a>
+                                    <a href="/all-orders-monthly/JUN/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">June</a>
+                                    <a href="/all-orders-monthly/JUL/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">July</a>
+                                    <a href="/all-orders-monthly/AUG/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">August</a>
+                                    <a href="/all-orders-monthly/SEP/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">September</a>
+                                    <a href="/all-orders-monthly/OCT/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">October</a>
+                                    <a href="/all-orders-monthly/NOV/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">November</a>
+                                    <a href="/all-orders-monthly/DEC/2015" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">December</a>
+                                    <br/>
+                                </div>
+                                </div>
                             </div>
-                            <div class="panel-body">
-                                <a href="/all-orders-monthly/JAN/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">Jan 2015</a>
+                            <div class="col-lg-4 col-sm-4 col-md-4 col-xs-4 text-center  padding_20px" >
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        2016
+                                    </div>
+                                <div class="panel-body">
+                                    <a href="/all-orders-monthly/JAN/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Jan</a>
+                                    <a href="/all-orders-monthly/FEB/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Feb</a>
+                                    <a href="/all-orders-monthly/MAR/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">March</a>
+                                    <a href="/all-orders-monthly/APR/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">April</a>
+                                    <a href="/all-orders-monthly/MAY/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">May</a>
+                                    <a href="/all-orders-monthly/JUN/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">June</a>
+                                    <a href="/all-orders-monthly/JUL/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">July</a>
+                                    <a href="/all-orders-monthly/AUG/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">August</a>
+                                    <a href="/all-orders-monthly/SEP/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">September</a>
+                                    <a href="/all-orders-monthly/OCT/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">October</a>
+                                    <a href="/all-orders-monthly/NOV/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">November</a>
+                                    <a href="/all-orders-monthly/DEC/2016" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">December</a>
+                                </div>
+                                </div>
 
-                                <a href="/all-orders-monthly/FEB/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">Feb 2015</a>
-                                <a href="/all-orders-monthly/MAR/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">March 2015</a>
-                                <a href="/all-orders-monthly/APR/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">April 2015</a>
-                                <a href="/all-orders-monthly/MAY/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">May 2015</a>
-                                <a href="/all-orders-monthly/JUN/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">June 2015</a>
-                                <a href="/all-orders-monthly/JUL/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">July 2015</a>
-                                <a href="/all-orders-monthly/AUG/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">August 2015</a>
-                                <a href="/all-orders-monthly/SEP/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">September 2015</a>
-                                <a href="/all-orders-monthly/OCT/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">October 2015</a>
-                                <a href="/all-orders-monthly/NOV/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">November 2015</a>
-                                <a href="/all-orders-monthly/DEC/2015" class="btn btn-info  flat_radius top_margin_20" target="_blank">December 2015</a>
-                                <br/>
-                                <a href="/all-orders-monthly/JAN/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">Jan 2016</a>
-                                <a href="/all-orders-monthly/FEB/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">Feb 2016</a>
-                                <a href="/all-orders-monthly/MAR/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">March 2016</a>
-                                <a href="/all-orders-monthly/APR/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">April 2016</a>
-                                <a href="/all-orders-monthly/MAY/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">May 2016</a>
-                                <a href="/all-orders-monthly/JUN/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">June 2016</a>
-                                <a href="/all-orders-monthly/JUL/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">July 2016</a>
-                                <a href="/all-orders-monthly/AUG/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">August 2016</a>
-                                <a href="/all-orders-monthly/SEP/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">September 2016</a>
-                                <a href="/all-orders-monthly/OCT/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">October 2016</a>
-                                <a href="/all-orders-monthly/NOV/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">November 2016</a>
-                                <a href="/all-orders-monthly/DEC/2016" class="btn btn-info  flat_radius top_margin_20" target="_blank">December 2016</a>
+                            </div>
+                            <div class="col-lg-4 col-sm-4 col-md-4 col-xs-4 text-center  padding_20px" >
+
+
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        2017
+                                    </div>
+                                <div class="panel-body">
+                                    <a href="/all-orders-monthly/JAN/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Jan</a>
+                                    <a href="/all-orders-monthly/FEB/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">Feb</a>
+                                    <a href="/all-orders-monthly/MAR/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">March</a>
+                                    <a href="/all-orders-monthly/APR/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">April</a>
+                                    <a href="/all-orders-monthly/MAY/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">May</a>
+                                    <a href="/all-orders-monthly/JUN/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">June</a>
+                                    <a href="/all-orders-monthly/JUL/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">July</a>
+                                    <a href="/all-orders-monthly/AUG/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">August</a>
+                                    <a href="/all-orders-monthly/SEP/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">September</a>
+                                    <a href="/all-orders-monthly/OCT/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">October</a>
+                                    <a href="/all-orders-monthly/NOV/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">November</a>
+                                    <a href="/all-orders-monthly/DEC/2017" class="btn btn-info-main  flat_radius top_margin_20" target="_blank">December</a>
+                                </div>
+                                </div>
                             </div>
                         </div>
-
-        </td>
-        <td class="text-center">
-           <a href="/returns" class="btn btn-info-main">RETURN</a><br/>
-         
-            <a class="/return_inwards" class="btn btn-info-main">SCAN BACK IN</a><br/>
-            
-        </td>
-        <td class="text-center">
-          <a href="/exchanges" class="btn btn-info-main">EXCHANGE</a><br/>
-          <a class="/exchane_inwards" class="btn btn-info-main">SCAN BACK IN</a><br/>
-                
-
-
-             </td>
-             <td class="text-center">
-            <a class="btn btn-info-main">DAMAGED</a><br/>
-            <a class="btn btn-info-main">GIVE AWAY</a><br/>
-             <a class="btn btn-info-main">SAMPLES</a><br/>
-
-        </td>
-        <%if current_user.role=="ADMIN"%>
-        <td class="text-center">
-
-            <a class="btn btn-info-main">DAILY</a><br/>
-            <a class="btn btn-info-main">WEEKLY</a><br/>
-            <a class="btn btn-info-main">MONTHLY</a><br/>
-
-        </td>
-        <%end%>
-          
-      </tr>
- 
-  </tbody>
-</table>
-
-
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
-
-
