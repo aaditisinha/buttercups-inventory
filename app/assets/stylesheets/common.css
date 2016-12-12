@@ -1,9 +1,12 @@
+.do_not_display{
+  display:none!important;
+}
 .zero_padding_and_margin{
 	padding:0px!important;
 	margin:0px!important;
 }
 .top_margin_20{
-  margin-top:20px;
+  margin-top:20px!important;
 }
 .border_butter{
   border:1px solid #BCE2DB;

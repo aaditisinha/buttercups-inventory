@@ -1,18 +1,44 @@
+
+
+
 <div class="row zero_padding_and_margin">
  <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
- 	<p id="notice"><%= notice %></p>
 
-<p>
-  <strong>Order code:</strong>
-  <%= @return.order_code %>
-</p>
 
-<p>
-  <strong>Comments:</strong>
-  <%= @return.comments %>
-</p>
+<%stockitem_return=StockItem.where("id=?",@return.id).first%>
+  <div class="field">
+  Order Code<br>
+    <%= @return.order_code %>
+  </div>
 
-<%= link_to 'Edit', edit_return_path(@return) %> |
-<%= link_to 'Back', returns_path %>
+<% order=Order.where("order_code=?",@return.order_code).first %>
+
+  <td><% stock_item=StockItem.where("id=?",@return.stock_item_id).first %>
+         
+               <%prod=Product.where("id=?", stock_item.stock.product_id).first %>
+               (<%= stock_item.barcode || stock_item.barcode_old %>) <%=prod.name %>-<%=prod.color_name%>-
+              <%= stock_item.stock.size.buttercups_size %><br/>
+      
+        </td>
+
+<div class="">
+   
+              <div class="field"> 
+ Damaged
+  <%= @return.is_damaged %>
+ </div>
+<div class="field">
+ Exchanged
+        <%= @return.is_exchanged%><br>
+
+</div>
+  <div class="field">
+    Comments<br>
+    <%= @return.comments %>
+  </div>
+ 
+ <%= link_to 'Edit', edit_return_path(@return),:class=>"btn-info" %> |
+<%= link_to 'All Returns', returns_path ,:class=>"btn-success"%>
+<%= link_to 'Return More',order_returns_path,:class=>"btn-warning"%>
 </div>
 </div>

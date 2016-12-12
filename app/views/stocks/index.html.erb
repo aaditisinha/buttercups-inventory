@@ -30,7 +30,7 @@
         <td>(<%= stock.size.id %>)<%= stock.size.buttercups_size %></td>
         <td>(<%= stock.color.id %>)<%= stock.color.color_name %></td>
         <td><%= stock.quantity_received %></td>
-        <td><%= (stock.quantity_total.to_i)+(stock.extra_quantity.to_i) %></td>
+        <td><%= (stock.quantity_received.to_i)+(stock.extra_quantity.to_i) %></td>
         <td><%= stock.quantity_inward %></td>
         <td><%= stock.quantity_outward %></td>
         <td><%= stock.quantity_return %></td>

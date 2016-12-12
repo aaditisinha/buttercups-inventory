@@ -13,6 +13,14 @@
     </div>
   <% end %>
 
+
+
+<div class="field">
+    <%= f.label :return_type %><br/>
+    <%= f.select :return_type, options_for_select([["Select One", ""], "DAMAGED","ORDER-DAMAGED","ORDER-DAMAGED-EXCHANGE", "ORDER-EXCHANGE", "ORDER-RETURN"]), :class => 'form-control' %>
+  </div>
+  <div id="sub_form_order" class="do_not_display'">
+
   <div class="field">
     <%= f.label :order_code %><br>
     <%= f.text_field :order_code %>
@@ -21,9 +29,40 @@
     <%= f.label :comments %><br>
     <%= f.text_area :comments %>
   </div>
-  <div class="actions">
-    <%= f.submit %>
+</div>
+  <div class="actions top_margin_20">
+    <%= f.submit "SUBMIT",:class=>"btn btn-info"%>
   </div>
 <% end %>
 </div>
 </div>
+
+
+
+<script type="text/javascript" charset="utf-8">
+  $(document).ready(function(){
+
+     if($('#return_return_type').val() == "" ){
+      document.getElementById("sub_form_order").className = "";
+document.getElementById("sub_form_order").className = "do_not_display";
+        
+     }
+     else{
+        document.getElementById("sub_form_order").className = "";
+     }
+
+     $('#return_return_type').change(function(){
+       if($('#return_return_type').val() == "DAMAGED" ){
+
+         document.getElementById("sub_form_order").className = "";
+document.getElementById("sub_form_order").className = "do_not_display";
+         
+        }
+        else{
+          document.getElementById("sub_form_order").className = "";
+
+        }
+     })
+  });
+
+</script>

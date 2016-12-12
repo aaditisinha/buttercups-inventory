@@ -1,9 +1,22 @@
 <div class="row zero_padding_and_margin">
- <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 text-left  padding_20px" >
- 	<h1>New return</h1>
-
-<%= render 'form' %>
-
-<%= link_to 'Back', returns_path %>
-</div>
+    <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6 text-left  padding_20px" >
+    	  <div class="panel panel-default">
+            <div class="panel-heading">
+                NEW RETURN
+            </div>
+        <div class="panel-body">
+        <%= render 'form' %>
+        <%= link_to 'Back', returns_path %>
+    </div>
+     </div>
+        </div>
+    <div class="col-lg-6 col-sm-6 col-md-6 col-xs-6 text-left padding_20px" >
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                INSTRUCTIONS
+            </div>
+        <div class="panel-body">
+        </div>
+        </div>
+    </div>
 </div>

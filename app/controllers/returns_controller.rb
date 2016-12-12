@@ -8,13 +8,27 @@ class ReturnsController < ApplicationController
     respond_with(@returns)
   end
 
+  def order_return
+    @orders=Order.all
+  end
+
+  def stock_return
+    @return = Return.new
+    @stockitem_return=StockItem.where("id=?",params[:id]).first
+    @return.stock_item_id=@stockitem_return.id
+    @return.order_code=Order.where("id=?",@stockitem_return.order_id).first.order_code
+    @return.save
+     respond_with(@return)
+  end
+
   def show
+
     respond_with(@return)
   end
 
   def new
     @return = Return.new
-    respond_with(@return)
+    # respond_with(@return)
   end
 
   def edit
@@ -33,7 +47,7 @@ class ReturnsController < ApplicationController
 
   def destroy
     @return.destroy
-    respond_with(@return)
+    # respond_with(@return)
   end
 
   private
@@ -42,6 +56,6 @@ class ReturnsController < ApplicationController
     end
 
     def return_params
-      params.require(:return).permit(:order_code, :comments,:returned_on)
+      params.require(:return).permit(:order_code, :comments,:returned_on,:stock_item_id)
     end
 end

@@ -3,6 +3,14 @@ class StockItemsController < ApplicationController
 
   respond_to :html
 
+  def return_order
+    if params[:ordercode]
+      o=Order.where("order_code=?",params[:ordercode]).first
+      @stock_items = StockItem.where("sold=? AND order_id=?",true,o.order_code)
+    end
+
+  end
+
   def index
     @stock_items = StockItem.all
     respond_with(@stock_items)
@@ -23,7 +31,7 @@ class StockItemsController < ApplicationController
   def create
     @stock_item = StockItem.new(stock_item_params)
     @stock_item.save
-    respond_with(@stock_item)
+    # respond_with(@stock_item)
   end
 
   def update
