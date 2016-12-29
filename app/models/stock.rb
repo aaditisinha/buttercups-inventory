@@ -2,6 +2,22 @@ class Stock < ActiveRecord::Base
     belongs_to :product
     belongs_to :size
     belongs_to :color
+
+
+    def self.stock_items_generate
+        stock_all=Stock.all
+        stock_all.each do |stock|
+            stock.quantity_sold =0
+            stock.quantity_inward =0
+            stock.quantity_outward =0
+            stock.quantity_return =0
+            stock.quantity_exchange =0
+            stock.quantity_giveaway =0
+            stock.quantity_sample =0
+            stock.quantity_damaged =0
+            stock.save
+        end
+    end
   
 
     def total_stock_update_quantity

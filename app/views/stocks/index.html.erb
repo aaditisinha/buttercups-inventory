@@ -10,9 +10,9 @@
       <th>Size</th>
       <th>Color</th>
       <th>Q. Received</th>
-      <th>Inhand</th>
-      <th>Inward</th>
-      <th>Outward</th>
+      <th>Sold</th>
+      <!-- <th>Inward</th>
+      <th>Outward</th> -->
       <th>Return</th>
       <th>Exchanges</th>
       <th>Giveaway</th>
@@ -29,10 +29,10 @@
         <td>(<%= stock.id %>)<%= stock.product.name %></td>
         <td>(<%= stock.size.id %>)<%= stock.size.buttercups_size %></td>
         <td>(<%= stock.color.id %>)<%= stock.color.color_name %></td>
-        <td><%= stock.quantity_received %></td>
-        <td><%= (stock.quantity_received.to_i)+(stock.extra_quantity.to_i) %></td>
-        <td><%= stock.quantity_inward %></td>
-        <td><%= stock.quantity_outward %></td>
+        <td><%= stock.starting_quantity %></td>
+        <td><%= stock.quantity_sold %></td>
+     <!--    <td><%= stock.quantity_inward %></td>
+        <td><%= stock.quantity_outward %></td> -->
         <td><%= stock.quantity_return %></td>
         <td><%= stock.quantity_exchange %></td>
         <td><%= stock.quantity_giveaway %></td>
