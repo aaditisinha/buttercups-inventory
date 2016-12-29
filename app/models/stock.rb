@@ -4,7 +4,7 @@ class Stock < ActiveRecord::Base
     belongs_to :color
 
 
-    def self.stock_items_generate
+    def self.stock_items_generate_zero
         stock_all=Stock.all
         stock_all.each do |stock|
             stock.quantity_sold =0
