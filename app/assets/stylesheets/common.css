@@ -78,3 +78,19 @@ a:hover{
   .border_outer{
     border:1px solid #f6f6f6;
   }
+tr {
+width: 100%;
+display: inline-table;
+table-layout: fixed;
+}
+
+table{
+ height:300px;              // <-- Select the height of the table
+ display: -moz-groupbox;    // Firefox Bad Effect
+}
+tbody{
+  overflow-y: scroll;      
+  height: 800px;            //  <-- Select the height of the body
+  width: 100%;
+  position: absolute;
+}

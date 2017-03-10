@@ -22,11 +22,11 @@
   <tbody>
     <% @stock_items.each do |stock_item| %>
       <tr>
-        <%prod=Product.where("id=?", stock_item.stock.product_id).first %>
+        <%prod=Product.where("id=?", stock_item.stock.try(:product_id)).first %>
         <td><%= stock_item.barcode %></td>
         <td><%= stock_item.barcode_old %></td>
         <td><%= stock_item.old_serial %></td>
-        <td><%=prod.name %>-<%=prod.color_name%></td>
+        <td><%=prod.try(:name) %>-<%=prod.try(:color_name)%></td>
         <td><%= stock_item.inward %></td>
         <td><%= stock_item.outward %></td>
         <td><%= stock_item.order_id %></td>
