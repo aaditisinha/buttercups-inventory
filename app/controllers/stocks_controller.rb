@@ -115,6 +115,6 @@ class StocksController < ApplicationController
     end
 
     def stock_params
-        params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange,:type_old,:barcode_old,:quantity_giveaway,:quantity_sample,:quantity_damaged,:quantity_sold,:extra_quantity)
+        params.require(:stock).permit(:product_id, :size_id, :color_id, :quantity_received, :quantity_total, :quantity_inward, :quantity_outward, :quantity_return, :quantity_exchange,:type_old,:barcode_old,:quantity_giveaway,:quantity_sample,:quantity_damaged,:quantity_sold,:extra_quantity :quantity_damaged ,:starting_quantity ,:physical_quantity,:book_quantity,:web_quantity)                 
     end
 end
